@@ -1,0 +1,73 @@
+---
+version: '3'
+vars:
+  PLUGIN_ID: fusion
+includes:
+  shared-deps:
+    taskfile: ../Taskfile.shared-deps.yml
+    dir: ../
+tasks:
+  deps:
+    desc: "📦 Install Fusion dependencies"
+    cmds:
+      - task: shared-deps:vendor
+        vars:
+          CLI_ARGS: --plugin=bb-plugin-fusion
+      - mise exec -- aube install --node-linker=hoisted --disable-global-virtual-store --frozen-lockfile
+  check:
+    desc: "✅ Test and typecheck Fusion"
+    sources:
+      - '*.ts'
+      - '*.tsx'
+      - 'lib/**/*.ts'
+      - package.json
+      - package-lock.json
+      - aube-lock.yaml
+      - tsconfig.json
+    cmds:
+      - mise exec -- aube run --no-install test
+      - mise exec -- aube run --no-install typecheck
+  build:
+    desc: "🔨 Build Fusion"
+    sources:
+      - '*.ts'
+      - '*.tsx'
+      - 'lib/**/*.ts'
+      - package.json
+      - package-lock.json
+      - aube-lock.yaml
+      - tsconfig.json
+    generates:
+      - dist/server.js
+      - dist/server.js.map
+      - dist/server.meta.json
+      - dist/app.js
+      - dist/app.css
+      - dist/app.meta.json
+    deps:
+      - check
+    cmds:
+      - bb plugin build
+  dev:
+    desc: "🔄 Watch and hot-reload Fusion"
+    cmds:
+      - bb plugin dev
+  version:
+    desc: "🔖 Print Fusion version"
+    cmds:
+      - mise exec -- node -e "console.log(JSON.parse(require('node:fs').readFileSync('package.json','utf8')).version)"
+  bump:
+    desc: "🔖 Bump Fusion's CalVer-dash-counter version"
+    cmds:
+      - mise exec -- node "{{.TASKFILE_DIR}}/../scripts/bump-plugin-version.mjs" "{{.TASKFILE_DIR}}/package.json"
+  install:
+    desc: "📥 Install Fusion from this checkout — only when bb isn't actively driving the plugin"
+    cmds:
+      - task: bump
+      - task: build
+      - bb plugin install path:{{.TASKFILE_DIR}} --yes
+      - bb plugin reload {{.PLUGIN_ID}}
+  publish:
+    desc: "🚀 Publish a Fusion release"
+    cmds:
+      - mise exec -- node "{{.ROOT_DIR}}/scripts/publish-plugin.mjs" "{{.TASKFILE_DIR}}"

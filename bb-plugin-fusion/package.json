@@ -1,0 +1,44 @@
+{
+  "name": "bb-plugin-fusion",
+  "version": "2026.12.02-001",
+  "keywords": [
+    "bb-plugin"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "bb plugin build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bb-plugin-provider-hub-client": "file:./vendor/bb-plugin-provider-hub-client",
+    "bb-plugin-shared-ui": "file:./vendor/bb-plugin-shared-ui",
+    "border-beam": "1.3.0",
+    "react": "^19.0.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.216",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "bb": ">=0.51",
+    "bbPluginSdk": ">=0.6.216"
+  },
+  "bb": {
+    "name": "Fusion",
+    "description": "Per-prompt Single, Cascade, and Critique routing controls for BB.",
+    "branding": {
+      "icon": "GitFork"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx",
+    "skills": [
+      "skills"
+    ]
+  },
+  "bbMarketplace": {}
+}

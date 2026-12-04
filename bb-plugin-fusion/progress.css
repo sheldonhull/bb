@@ -1,0 +1,140 @@
+@media (prefers-reduced-motion: no-preference) {
+  .fusion-diagram[data-reveal="true"] {
+    animation: fusion-route-reveal 220ms ease-out both;
+  }
+}
+
+@keyframes fusion-route-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+.fusion-mode-label {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-end: 0;
+  z-index: 10;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.fusion-mode-button:not(:disabled):is(:hover, :focus-visible) > .fusion-mode-label {
+  visibility: visible;
+}
+
+.fusion-compact,
+.fusion-flow {
+  margin: 0;
+  list-style: none;
+}
+
+.fusion-compact {
+  padding: 2px;
+}
+
+.fusion-flow-scroll {
+  overflow-x: auto;
+  position: relative;
+}
+
+.fusion-flow {
+  box-sizing: border-box;
+  display: grid;
+  grid-auto-rows: 48px;
+  align-items: center;
+  width: 100%;
+  max-width: 60rem;
+  padding: 4px 2px;
+  grid-template-columns: repeat(2, minmax(94px, 1fr) 24px) minmax(94px, 1fr);
+}
+
+.fusion-flow[data-layout="cascade"] {
+  grid-template-columns: repeat(2, minmax(94px, 1fr) 24px) minmax(94px, 1fr) 76px minmax(94px, 1fr);
+}
+
+.fusion-flow[data-layout="critique"] {
+  grid-template-columns: minmax(94px, 1fr) 24px minmax(86px, 1fr) 48px minmax(
+      118px,
+      1.2fr
+    ) 48px minmax(86px, 1fr) 24px minmax(86px, 1fr);
+  grid-template-rows: repeat(3, 48px) auto;
+}
+
+.fusion-flow-node {
+  display: flex;
+  min-width: 0;
+}
+
+.fusion-flow-card {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  width: 100%;
+  gap: 5px;
+  padding-inline: 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  line-height: 1.2;
+}
+
+.fusion-flow-marker {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+
+.fusion-flow-marker:empty {
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+}
+
+.fusion-flow-wires {
+  pointer-events: none;
+}
+
+.fusion-flow-wires path {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-opacity: 0.36;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fusion-flow-wires path[data-state="complete"] {
+  stroke: var(--primary);
+  stroke-opacity: 0.58;
+}
+
+.fusion-flow-wires path[data-state="active"] {
+  stroke: var(--primary);
+  stroke-opacity: 1;
+  stroke-width: 2.25;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fusion-flow-wires path {
+    transition:
+      stroke 160ms ease-out,
+      stroke-opacity 160ms ease-out,
+      stroke-width 160ms ease-out;
+  }
+}
+
+.fusion-flow-review-summary {
+  grid-column: 4 / 7;
+  grid-row: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 5px;
+}
