@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="405" viewBox="0 0 880 405" role="img" aria-labelledby="fusion-patterns-title fusion-patterns-desc">
+  <title id="fusion-patterns-title">Fusion workflow paths</title>
+  <desc id="fusion-patterns-desc">Single hands off one draft, Cascade judges a draft and can repair it twice, and Critique gathers three independent reviews before the visible agent revises.</desc>
+  <defs>
+    <marker id="fusion-patterns-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="#90b7dc"/>
+    </marker>
+    <style>
+      text { font: 15px system-ui, sans-serif; fill: #dde9f6; text-anchor: middle; }
+      .heading { font-weight: 700; fill: #a3efd2; text-anchor: start; }
+      .note { font-size: 13px; fill: #aabfd4; }
+      .lane { fill: #101e2f; stroke: #2c435b; }
+      .node { fill: #15273b; stroke: #456079; }
+      .outcome { fill: #163833; stroke: #4a9b88; }
+      .arrow { fill: none; stroke: #90b7dc; stroke-width: 1.5; marker-end: url(#fusion-patterns-arrow); }
+      .join { fill: none; stroke: #90b7dc; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="880" height="405" rx="12" fill="#0c1726"/>
+  <rect class="lane" x="16" y="16" width="848" height="76" rx="8"/>
+  <rect class="lane" x="16" y="104" width="848" height="122" rx="8"/>
+  <rect class="lane" x="16" y="238" width="848" height="151" rx="8"/>
+  <text class="heading" x="34" y="60">Single</text>
+  <text class="heading" x="34" y="148">Cascade</text>
+  <text class="heading" x="34" y="318">Critique</text>
+  <g>
+    <rect class="node" x="144" y="35" width="124" height="38" rx="6"/>
+    <rect class="outcome" x="695" y="35" width="145" height="38" rx="6"/>
+    <text x="206" y="60">Draft</text>
+    <text x="767.5" y="60">Visible answer</text>
+    <path class="arrow" d="M268 54h426"/>
+  </g>
+  <g>
+    <rect class="node" x="144" y="123" width="124" height="38" rx="6"/>
+    <rect class="node" x="340" y="123" width="136" height="38" rx="6"/>
+    <rect class="node" x="522" y="174" width="111" height="34" rx="6"/>
+    <rect class="outcome" x="695" y="123" width="145" height="38" rx="6"/>
+    <text x="206" y="148">Draft</text>
+    <text x="408" y="148">Judge</text>
+    <text x="577.5" y="197">Repair</text>
+    <text x="767.5" y="148">Visible answer</text>
+    <text class="note" x="584" y="134">Accept or reach pass limit</text>
+    <text class="note" x="478" y="180">Escalate</text>
+    <text class="note" x="371" y="195">Rejudge</text>
+    <path class="arrow" d="M268 142h71"/>
+    <path class="arrow" d="M476 142h218"/>
+    <path class="arrow" d="M441 161v30h80"/>
+    <path class="arrow" d="M578 208v7H408v-53"/>
+  </g>
+  <g>
+    <rect class="node" x="144" y="294" width="124" height="38" rx="6"/>
+    <rect class="node" x="368" y="252" width="174" height="36" rx="6"/>
+    <rect class="node" x="368" y="295" width="174" height="36" rx="6"/>
+    <rect class="node" x="368" y="338" width="174" height="36" rx="6"/>
+    <rect class="outcome" x="695" y="294" width="145" height="38" rx="6"/>
+    <text x="206" y="319">Draft</text>
+    <text x="455" y="275">Correctness review</text>
+    <text x="455" y="318">Coverage review</text>
+    <text x="455" y="361">Clarity review</text>
+    <text x="767.5" y="319">Revise and answer</text>
+    <path class="join" d="M268 313h49 M317 270v86 M542 270h67v86h-67 M542 313h67"/>
+    <path class="arrow" d="M317 270h50"/>
+    <path class="arrow" d="M317 313h50"/>
+    <path class="arrow" d="M317 356h50"/>
+    <path class="arrow" d="M609 313h85"/>
+  </g>
+</svg>

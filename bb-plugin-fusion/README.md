@@ -3,17 +3,14 @@
 Fusion runs Copilot-style Single, Cascade, and Critique workflows from a per-thread, default-off composer control.
 Its Setup page separates **Provider Hub Decisions profiles** from **BB worker provider/model choices**.
 
-## Execution
+## Architecture
 
-```text
-Optional control call:
-Fusion routing / judge ⇄ Provider Hub Decisions API profile
-                      direct `decide` RPC; no worker thread
+![Sequence from the original send through BB queue hold, Fusion orchestration, optional Provider Hub routing, hidden workers, and dispatch to the visible agent](docs/images/fusion-runtime.svg)
 
-Worker execution:
-Normal Send → Fusion holds the queued message → BB SDK starts hidden workers
-            → Fusion adds worker output to the same message → visible BB agent answers
-```
+With Fusion on, a normal **Send** starts the workflow through BB's message queue.
+Fusion holds the original message while the workers run.
+The visible agent starts after Fusion attaches the results and releases the message.
+For the queue and recovery details, see the [plugin overview](PLUGIN_OVERVIEW.md).
 
 - **Provider Hub Decisions profile** selects a live Provider Hub profile for a direct `decide` API call.
   Setup verifies endpoint registration.
@@ -55,27 +52,27 @@ Thread Setup overrides those defaults for that thread.
 
 ## Patterns
 
+![Single hands off one draft, Cascade can loop from Repair back to Judge, and Critique joins three independent reviews before the visible answer](docs/images/fusion-patterns.svg)
+
 - **Single** starts one hidden worker thread with its configured BB provider/model.
 - **Cascade** starts with a draft.
-  Provider Hub Decisions accepts it or requests escalation.
-  Fusion can then start a repair worker.
-  It allows three judge passes and returns the best available draft if the third pass still escalates.
+  Provider Hub Decisions accepts it or sends it to a repair worker for revision and another judge pass.
+  Each run allows up to three judge passes and two repairs.
+  If the third pass escalates, Fusion hands off the latest draft.
 - **Critique** starts a primary draft worker and three hidden reviewer threads.
-  Fusion asks reviewers for read-only feedback.
-  The current thread API cannot enforce that instruction.
-  The visible agent uses their notes to write the answer.
+  Fusion asks reviewers for read-only feedback, and the visible agent uses their notes to write the answer.
+  The current thread API cannot enforce the read-only instruction.
 
 ## Recovery and progress
 
-Each run saves its pattern and phase.
-It also records worker provider/model selections, Decisions profiles, child IDs, decisions, and output receipts.
-An ordinary Send automatically starts the workflow while Fusion is on.
-Fusion uses the queued message ID and its content to recover the run after a plugin reload.
-Each send starts a new run, even when its prompt matches an earlier turn.
+Fusion uses the queued message ID and content to recover a run after a reload.
+The run keeps its chosen workflow and resumes from saved progress.
+Each new send starts its own run, even when its prompt matches an earlier turn.
 To bypass Fusion on a held message, choose **Send now**.
 For older sessions, inspect the run with `fusion_run status`.
 
 During automatic routing, the thread header waits for the selected workflow before drawing its stages.
+It shows how Fusion selected that workflow and which alternatives qualified.
 Each stage keeps its elapsed time, including time accumulated across repeated Judge and Repair passes.
 The images below show fixture runs rendered by the plugin.
 
@@ -104,5 +101,10 @@ bb fusion off --thread-id <id>
 Add `--json` for saved settings and details of the last run.
 The output includes saved worker provider/model selections and Decisions profiles.
 It hides worker IDs and prompts.
-The root repo registers the local `bb-plugin-fusion` source.
-The coordinator installs and activates it.
+
+## Development
+
+From this directory, run `mise exec -- aube install --frozen-lockfile` to install dependencies.
+Run `mise exec -- aube run --no-install test` and `mise exec -- aube run --no-install typecheck` for verification.
+Use `bb plugin build` to build the local plugin.
+To load it in BB, run `bb plugin install path:./bb-plugin-fusion` from the checkout root.

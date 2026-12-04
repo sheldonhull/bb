@@ -1,6 +1,7 @@
 # Fusion plugin overview
 
 Fusion brings Copilot-style Single, Cascade, and Critique workflows to BB threads.
+See the [README](README.md) for setup, the workflow diagrams, and examples of the two progress views.
 
 ## Setup model
 
@@ -23,10 +24,17 @@ Fusion appends the worker output as agent-only context to the original queued me
 
 ## Runtime
 
-While Fusion runs, the dispatch hook holds ordinary user sends.
-A queue event starts the workers outside the hook.
-After the workers finish, Fusion adds their result to the queued input and releases the original message.
-Run snapshots preserve the queue identity, worker selections, and Decisions profiles across reloads.
+1. With Fusion on, the `message.dispatch` hook holds the ordinary user send.
+2. A `message.queued` event wakes Fusion to prepare the run outside the hook.
+   Fusion saves the route before starting any hidden workers.
+3. The queue update attaches the draft and any reviews as agent-only input.
+   BB dispatches the original message, and the existing agent writes its reply in the same chat.
+4. Fusion marks the answer complete after BB reports the visible thread is idle with an assistant reply.
+
+The queued message ID and original input identify the run.
+The saved snapshot records the selected workflow, the routing decision and eligible alternatives, worker configurations, Decisions profiles, stage timings, and output receipts.
+After a plugin reload, Fusion can continue with the saved route and reuse completed work.
+**Send now** bypasses the queue hold.
 
 The composer row shows an icon-only, default-off toggle and a Setup action while Fusion is off.
 Enabling Fusion closes Setup and hides that action.
@@ -35,7 +43,7 @@ It also provides Decisions controls and independent BB worker pickers for each e
 Plugin Settings sets new-thread defaults.
 Thread Setup overrides those defaults for one thread.
 
-The header previews the selected path before a run and shows saved progress during one.
+The header shows routing first, then draws the selected path and tracks elapsed time.
 It never exposes worker IDs or output.
 Flow draws connected stages and Cascade's accept/escalate/repair loop within the header width.
 

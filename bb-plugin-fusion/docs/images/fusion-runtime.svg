@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="508" viewBox="0 0 880 508" role="img" aria-labelledby="fusion-runtime-title fusion-runtime-desc">
+  <title id="fusion-runtime-title">How an enabled Fusion turn reaches the chat</title>
+  <desc id="fusion-runtime-desc">BB holds a normal send while Fusion chooses a workflow and runs hidden workers, then dispatches the same message with private worker results so the visible agent can reply.</desc>
+  <defs>
+    <marker id="fusion-runtime-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="#90b7dc"/>
+    </marker>
+    <marker id="fusion-runtime-release" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0l8 4-8 4z" fill="#8fe4c3"/>
+    </marker>
+    <style>
+      text { font: 15px system-ui, sans-serif; fill: #dde9f6; text-anchor: middle; }
+      .actor { fill: #15273b; stroke: #39546c; }
+      .actor-label { font-weight: 650; }
+      .sub { fill: #aabfd4; font-size: 13px; }
+      .lifeline { fill: none; stroke: #456079; stroke-dasharray: 4 5; }
+      .call { fill: none; stroke: #90b7dc; stroke-width: 1.5; marker-end: url(#fusion-runtime-arrow); }
+      .reply { stroke-dasharray: 5 4; }
+      .release { fill: none; stroke: #8fe4c3; stroke-width: 1.8; marker-end: url(#fusion-runtime-release); }
+      .result { fill: #a3efd2; }
+    </style>
+  </defs>
+  <rect width="880" height="508" rx="12" fill="#0c1726"/>
+  <g>
+    <rect class="actor" x="21" y="18" width="178" height="52" rx="7"/>
+    <rect class="actor" x="241" y="18" width="178" height="52" rx="7"/>
+    <rect x="461" y="18" width="178" height="52" rx="7" fill="#163833" stroke="#4a9b88"/>
+    <rect class="actor" x="681" y="18" width="178" height="52" rx="7"/>
+    <text class="actor-label" x="110" y="40">Chat</text>
+    <text class="sub" x="110" y="58">Composer and visible agent</text>
+    <text class="actor-label" x="330" y="40">BB queue</text>
+    <text class="sub" x="330" y="58">Original message</text>
+    <text class="actor-label result" x="550" y="40">Fusion plugin</text>
+    <text class="sub" x="550" y="58">Run state and BB workers</text>
+    <text class="actor-label" x="770" y="40">Provider Hub</text>
+    <text class="sub" x="770" y="58">Decisions API</text>
+  </g>
+  <path class="lifeline" d="M110 70v389 M330 70v380 M550 70v380 M770 70v380"/>
+  <g>
+    <text x="220" y="96">Send with Fusion on</text>
+    <path class="call" d="M110 105h219"/>
+    <text x="440" y="136">Check message dispatch</text>
+    <path class="call" d="M330 145h219"/>
+    <text x="440" y="176">Hold the message</text>
+    <path class="call reply" d="M550 185H331"/>
+    <text x="440" y="216">Queued event starts run</text>
+    <path class="call" d="M330 225h219"/>
+    <text x="660" y="256">Choose workflow if needed</text>
+    <path class="call" d="M550 265h219"/>
+    <text x="660" y="296">Selected workflow</text>
+    <path class="call reply" d="M770 305H551"/>
+  </g>
+  <g>
+    <rect x="424" y="318" width="252" height="51" rx="7" fill="#163833" stroke="#4a9b88"/>
+    <text class="actor-label result" x="550" y="339">Run the workflow</text>
+    <text class="sub" x="550" y="358">Hidden BB workers and Cascade judging</text>
+    <text x="440" y="395">Attach agent-only results</text>
+    <path class="release" d="M550 404H331"/>
+    <text class="result" x="220" y="435">Dispatch original turn</text>
+    <path class="release" d="M330 444H111"/>
+    <rect x="21" y="459" width="178" height="33" rx="6" fill="#163833" stroke="#4a9b88"/>
+    <text class="result" x="110" y="481">Visible agent replies</text>
+  </g>
+</svg>
